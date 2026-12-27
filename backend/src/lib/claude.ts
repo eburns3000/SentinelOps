@@ -24,10 +24,17 @@ export async function runTriageAnalysis(ctx: IncidentContext): Promise<AITriage>
   const prompt = buildTriagePrompt(ctx);
 
   const message = await client.messages.create({
-    model: 'claude-sonnet-4-5-20251001',
-    max_tokens: 1024,
+    model: process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-5-6',
+    max_tokens: 6000, // thinking counts toward this, so leave room for it
     messages: [{ role: 'user', content: prompt }],
+    // Low effort keeps the reply inside API Gateway's 30-second limit.
+    // Cast because this SDK version's types predate output_config.
+    ...({ output_config: { effort: 'low' } } as Record<string, unknown>),
   });
+
+  if (message.stop_reason !== 'end_turn') {
+    throw new Error(`Claude did not finish its answer (stop_reason: ${message.stop_reason})`);
+  }
 
   // Extract the text content from the response
   const content = message.content.find((b) => b.type === 'text');
