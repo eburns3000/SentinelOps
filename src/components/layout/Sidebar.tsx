@@ -187,7 +187,7 @@ export default function Sidebar({ incidents, selectedId, onSelect, systemHealth,
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[11px] font-medium text-slate-600">AI Engine</p>
-            <p className="text-[10px] text-slate-700 mt-0.5 font-mono">claude-sonnet-4-5</p>
+            <p className="text-[10px] text-slate-700 mt-0.5 font-mono">claude-sonnet-5-6</p>
           </div>
           <div className="text-right">
             <p className="text-[11px] font-medium text-slate-600">Environment</p>

@@ -136,7 +136,7 @@ Every action taken is recorded in the **Incident Timeline**, providing a full au
 
 ## AI Triage Engine
 
-The triage system is built around a structured prompt sent to `claude-sonnet-4-5-20251001`. The prompt includes:
+The triage system is built around a structured prompt sent to `claude-sonnet-5-6`. The prompt includes:
 
 - Incident metadata (service, severity, region, environment)
 - Metric readings with baseline comparisons and trend directions
@@ -173,7 +173,7 @@ The confidence score drives the visual ring in the UI: **indigo** (70%+), **ambe
 | Database | Amazon DynamoDB |
 | Infrastructure as Code | AWS SAM |
 | Secrets management | AWS SSM Parameter Store |
-| AI engine | Anthropic Claude (`claude-sonnet-4-5`) |
+| AI engine | Anthropic Claude (`claude-sonnet-5-6`) |
 | Hosting | S3 + CloudFront |
 | Icons | Lucide React |
 

@@ -32,7 +32,7 @@ function seedEvents(incident: Incident): TimelineEvent[] {
       id: nextEventId++,
       type: 'analysis',
       description: 'AI triage analysis completed',
-      actor: 'claude-sonnet-4-5',
+      actor: 'claude-sonnet-5-6',
       ts: new Date(incident.triage.generatedAt),
     });
   }

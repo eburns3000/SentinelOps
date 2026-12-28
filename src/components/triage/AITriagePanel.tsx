@@ -75,7 +75,7 @@ export default function AITriagePanel({ triage, incidentId, onTriageUpdate, onTo
       const result = await reanalyzeIncident(incidentId);
       onTriageUpdate(result.triage);
       onToast({ type: 'success', title: 'Re-analysis complete', body: result.incidentId });
-      onEvent('analysis', 'AI triage re-analysis completed', 'claude-sonnet-4-5');
+      onEvent('analysis', 'AI triage re-analysis completed', 'claude-sonnet-5-6');
     } catch {
       onToast({ type: 'error', title: 'Re-analysis failed', body: 'Anthropic API may be unavailable' });
     } finally {
@@ -171,7 +171,7 @@ export default function AITriagePanel({ triage, incidentId, onTriageUpdate, onTo
         <div className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse-slow" />
           <span className="text-[10px] text-slate-600 font-mono">
-            claude-sonnet-4-5 · Anthropic
+            claude-sonnet-5-6 · Anthropic
           </span>
         </div>
         <button
